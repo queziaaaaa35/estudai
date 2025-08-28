@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Laboratório: CSS Grid & Responsividade</title>
+  <style>
+    :root { --gutter: 1rem; --max: 1200px; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:#f7f7f7;}
+    header { padding: 1rem; background: white; border-bottom: 1px solid #eee; }
+    main { max-width: var(--max); margin: 0 auto; padding: 1rem; }
+    .card { background:white; border:1px solid #e6e6e6; border-radius:12px; padding:1rem; }
+    img { max-width:100%; height:auto; display:block; border-radius:10px; }
+    h1 { margin: 0 0 .5rem 0; font-size: clamp(1.25rem, 2.5vw + .5rem, 2rem); }
+    h2 { margin: .5rem 0; font-size: clamp(1.05rem, 1.2vw + .8rem, 1.3rem); }
+    p  { margin: 0 0 .5rem 0; font-size: clamp(.95rem, .6vw + .8rem, 1rem); }
+  .grid-ex1 {
+  display: grid;
+  gap: var(--gutter);
+  /* cria tantas colunas quanto couberem; cada card tem mínimo de 220px */
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  padding: var(--gutter);
+}
+
+.grid-ex2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--gutter);
+  padding: var(--gutter);
+  /* centraliza conteúdo em cada célula: */
+  place-items: start; /* experimente: center | end */
+.layout {
+  display: grid;
+  gap: var(--gutter);
+  padding: var(--gutter);
+  /* mobile (pilha) */
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "a"
+    "c"
+    "b"
+    "d";
+}
+.area-a { grid-area: a; }
+.area-b { grid-area: b; }
+.area-c { grid-area: c; }
+.area-d { grid-area: d; }
+
+/* a partir de 900px, menu ao lado do conteúdo */
+@media (min-width: 900px) {
+  .layout {
+    grid-template-columns: 240px 1fr;
+    grid-template-areas:
+      "a a"
+      "b c"
+      "d d";
+    align-items: start;
+  }
+}}
+.alto { padding-bottom: 2.5rem; }
+  </style>
+</head>
+<body>
+  <header><h1>Lab de CSS Grid + Responsividade</h1></header>
+  <main>
+     <section class="grid-ex1">
+  <article class="card"><img src="https://picsum.photos/400/240?1"><h2>Item 1</h2><p>Texto curto.</p></article>
+  <article class="card"><img src="https://picsum.photos/400/240?2"><h2>Item 2</h2><p>Texto curto.</p></article>
+  <article class="card"><img src="https://picsum.photos/400/240?3"><h2>Item 3</h2><p>Texto curto.</p></article>
+  <article class="card"><img src="https://picsum.photos/400/240?4"><h2>Item 4</h2><p>Texto curto.</p></article>
+</section>
+<section class="grid-ex2">
+  <div class="card alto"><h2>Alto</h2><p>Card mais alto para demonstrar alinhamento.</p><p>+ texto</p></div>
+  <div class="card"><h2>Normal</h2><p>Card comum.</p></div>
+  <div class="card"><h2>Normal</h2><p>Card comum.</p></div>
+</section>
+<section class="layout">
+  <header class="card area-a"><h2>Topo</h2></header>
+  <aside  class="card area-b"><h2>Menu</h2></aside>
+  <article class="card area-c"><h2>Conteúdo</h2><p>Texto principal...</p></article>
+  <footer class="card area-d"><h2>Rodapé</h2></footer>
+</section>
+  </main>
+</body>
+</html>
